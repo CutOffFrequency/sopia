@@ -90,3 +90,6 @@ typings/
 
 # Electron-Forge
 out/
+
+# Environment variable files
+*.env
