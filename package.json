@@ -1,8 +1,8 @@
 {
   "name": "sopia",
-  "productName": "sopia",
+  "productName": "Sopia",
   "version": "1.0.0",
-  "description": "My Electron application description",
+  "description": "real-time reactive composition layer for live audiovisual systems",
   "main": ".vite/build/main.js",
   "private": true,
   "scripts": {
