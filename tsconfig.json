@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "commonjs",
+    "module": "ESNext",
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -10,7 +10,7 @@
     "rootDir": "src",
     "outDir": "dist",
     "resolveJsonModule": true,
-    "moduleResolution": "node"
+    "moduleResolution": "bundler"
   },
-  "include": ["src/**/*", "src/shared/globals.d.ts"]
+  "include": ["src/**/*", "src/shared/globals.d.ts", "forge.env.d.ts"]
 }
