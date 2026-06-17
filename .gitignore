@@ -92,4 +92,5 @@ typings/
 out/
 
 # Environment variable files
-*.env
+.env
+.env.*
