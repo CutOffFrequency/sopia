@@ -10,7 +10,7 @@
     "rootDir": "src",
     "outDir": "dist",
     "resolveJsonModule": true,
-    "moduleResolution": "bundler"
+    "moduleResolution": "node"
   },
   "include": ["src/**/*", "src/shared/globals.d.ts"]
 }
