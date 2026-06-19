@@ -2,8 +2,17 @@ import { app, BrowserWindow } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 
+import {
+  connectToLocal as OBSWebSocketConnect,
+  disconnect as OBSWebSocketDisconnect,
+} from "./obs-websocket";
+import type { ConnectionResult } from "./obs-websocket";
+
 let mainWindow: BrowserWindow | null = null;
 let pendingProtocolUrl: string | null = null;
+
+// OBS WebSocket connection singleton
+let OBSWebSocketConnection: Promise<ConnectionResult> | null = null;
 
 const isProtocolUrl = (value: string) => value.startsWith("sopia://");
 
@@ -129,11 +138,29 @@ const createWindow = () => {
 // Some APIs can only be used after this event occurs
 app.on("ready", createWindow);
 
+// Connect to the OBS WebSocket when the app is ready
+// Store the connection promise in a singleton variable to prevent multiple connections
+app.whenReady().then(() => {
+  if (!OBSWebSocketConnection) {
+    OBSWebSocketConnection = OBSWebSocketConnect()
+      .then((connection) => {
+        console.log("OBS WebSocket connection established");
+        return connection;
+      })
+      .catch((error) => {
+        console.error("Failed to connect to OBS WebSocket:", error);
+        OBSWebSocketConnection = null; // reset connection on failure
+        throw error;
+      });
+  }
+});
+
 // Quit when all windows are closed, except on macOS. There, it's common
 // for applications and their menu bar to stay active until the user quits
 // explicitly with Cmd + Q
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") {
+    OBSWebSocketDisconnect();
     app.quit();
   }
 });
